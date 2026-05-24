@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Analyzer</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+        }
+
+        .container {
+            width: 65%;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 10px;
+            margin-top: 30px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: gray;
+            margin-bottom: 25px;
+        }
+
+        .row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .form-group {
+            flex: 1;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            margin-top: 5px;
+        }
+
+        h3 {
+            margin-top: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            margin-top: 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+
+    <script>
+        function calculateTotal() {
+            let tech = parseFloat(document.getElementById("tech_exp").value) || 0;
+            let ind = parseFloat(document.getElementById("ind_exp").value) || 0;
+            document.getElementById("total_exp").value = (tech + ind).toFixed(1);
+        }
+
+        function toggleExperience() {
+            let type = document.getElementById("candidate_type").value;
+            let section = document.getElementById("experience_section");
+
+            section.style.display = (type === "experienced") ? "block" : "none";
+        }
+    </script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Resume Analyzer</h1>
+    <p class="subtitle">Generate Professional Candidate Docket</p>
+
+    <form action="/upload" method="post" enctype="multipart/form-data">
+
+        <!-- BASIC INFO -->
+        <div class="row">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" required>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="form-group">
+                <label>Phone</label>
+                <input name="phone" pattern="[0-9]{10}" placeholder="10 digit number">
+            </div>
+
+            <div class="form-group">
+                <label>Date of Birth</label>
+                <input type="date" name="dob" required>
+            </div>
+        </div>
+
+        <!-- CATEGORY + RELATION -->
+        <div class="row">
+            <div class="form-group">
+                <label>Category</label>
+                <select name="category" required>
+                    <option value="">Select Category</option>
+                    <option>OPEN</option>
+                    <option>OBC</option>
+                    <option>SC</option>
+                    <option>ST</option>
+                    <option>NT</option>
+                    <option>SBC</option>
+                    <option>EWS</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Relation with Campus Employee</label>
+                <select name="relation">
+                    <option>No</option>
+                    <option>Yes</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- COLLEGE -->
+        <div class="form-group">
+            <label>College</label>
+            <select name="college">
+                <option>D.Y. Patil COE Akurdi</option>
+                <option>COEP Technological University</option>
+                <option>VIT Pune</option>
+                <option>PCCOE</option>
+                <option>MIT-WPU</option>
+                <option>AISSMS COE</option>
+                <option>Modern College of Engineering</option>
+                <option>PICT</option>
+                <option>Indira College of Engineering</option>
+                <option>DY Patil Institute of Technology Pimpri</option>
+            </select>
+        </div>
+
+        <!-- QUALIFICATION -->
+        <div class="form-group">
+            <label>Qualification</label>
+            <select name="qualification">
+                <option>UG</option>
+                <option>PG</option>
+                <option>PhD</option>
+            </select>
+        </div>
+
+        <!-- CGPA -->
+        <h3>Academic Performance (CGPA)</h3>
+
+        <div class="row">
+            <input name="fe_cgpa" placeholder="FE CGPA">
+            <input name="se_cgpa" placeholder="SE CGPA">
+        </div>
+
+        <div class="row">
+            <input name="te_cgpa" placeholder="TE CGPA">
+            <input name="be_cgpa" placeholder="BE CGPA">
+        </div>
+
+        <div class="form-group">
+            <label>Passing Year</label>
+            <input name="passing" placeholder="e.g. 2025">
+        </div>
+
+        <!-- EXPERIENCE -->
+        <h3>Experience</h3>
+
+        <div class="form-group">
+            <label>Candidate Type</label>
+            <select id="candidate_type" name="candidate_type" onchange="toggleExperience()">
+                <option value="fresher">Fresher</option>
+                <option value="experienced">Experienced</option>
+            </select>
+        </div>
+
+        <div id="experience_section" style="display:none;">
+            <div class="row">
+                <input id="tech_exp" name="tech_exp" placeholder="Technical Experience" oninput="calculateTotal()">
+                <input id="ind_exp" name="ind_exp" placeholder="Industry Experience" oninput="calculateTotal()">
+                <input id="total_exp" name="total_exp" placeholder="Total Experience" readonly>
+            </div>
+
+            <div class="form-group">
+                <label>Current Salary</label>
+                <input name="salary" placeholder="e.g. 5 LPA">
+            </div>
+        </div>
+
+        <!-- SKILLS -->
+        <div class="form-group">
+            <label>Skills</label>
+            <input name="skills" placeholder="e.g. Python, ML, SQL">
+        </div>
+
+        <!-- FILE -->
+        <div class="form-group">
+            <label>Upload Resume (PDF)</label>
+            <input type="file" name="resume" accept=".pdf" required>
+        </div>
+
+        <button type="submit">Generate Docket</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
